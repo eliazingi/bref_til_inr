@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:wght@300;400;500;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1a18; --ink-mid: #3a3a36; --ink-soft: #6a6a62; --ink-faint: #9a9a90;
+    --gold: #8B6914; --gold-light: #C9A84C;
+    --cream: #F9F7F2; --cream-dark: #EEE9DC;
+    --border: #C8BFA8; --border-strong: #A89878;
+    --red-formal: #7a1a1a;
+  }
+  body { font-family: 'Source Sans 3', sans-serif; font-weight: 300; background: var(--cream); color: var(--ink); }
+  .page-header { background: var(--ink); color: var(--cream); padding: 2.5rem 3rem 2rem; position: relative; overflow: hidden; }
+  .page-header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-light)); }
+  .header-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.75rem; }
+  .header-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; letter-spacing: 0.02em; line-height: 1.15; color: #F9F7F2; margin-bottom: 0.5rem; }
+  .header-sub { font-size: 13px; color: #A8A49A; font-weight: 300; }
+  .anchor-badge { position: absolute; right: 3rem; top: 50%; transform: translateY(-50%); width: 72px; height: 72px; border: 1px solid rgba(201,168,76,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2px; }
+  .anchor-symbol { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--gold-light); line-height: 1; }
+  .anchor-text { font-size: 7px; letter-spacing: 0.12em; color: rgba(201,168,76,0.6); text-transform: uppercase; }
+  .main-container { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+  .section-label { font-size: 9px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem; }
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--border); }
+  .notice-bar { background: #1a2a1a; color: #c8d8c8; font-size: 12px; padding: 12px 1.5rem; display: flex; align-items: center; gap: 10px; margin-bottom: 2.5rem; border-left: 3px solid #4a8a4a; }
+  .letter-card { background: #FFFFFF; border: 0.5px solid var(--border); border-top: 3px solid var(--ink); padding: 3rem 3.5rem; margin-bottom: 2.5rem; }
+  .letter-meta { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 0.5px solid var(--border); }
+  .sender-block { font-family: 'EB Garamond', serif; font-size: 13px; line-height: 1.7; color: var(--ink-mid); }
+  .sender-name { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; color: var(--ink); display: block; margin-bottom: 2px; }
+  .date-block { text-align: right; font-family: 'EB Garamond', serif; font-size: 13px; color: var(--ink-soft); }
+  .letter-recipient { margin-bottom: 2rem; font-family: 'EB Garamond', serif; }
+  .recip-label { font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 6px; }
+  .recip-name { font-size: 15px; font-weight: 500; color: var(--ink); font-family: 'Cormorant Garamond', serif; }
+  .recip-org { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+  .letter-subject { background: var(--cream-dark); border-left: 3px solid var(--gold); padding: 0.75rem 1rem; margin-bottom: 2rem; font-family: 'EB Garamond', serif; font-size: 14px; color: var(--ink-mid); }
+  .subj-label { font-style: normal; font-weight: 600; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 4px; font-family: 'Source Sans 3', sans-serif; }
+  .subj-text { font-style: italic; }
+  .letter-body { font-family: 'EB Garamond', serif; font-size: 15px; line-height: 1.9; color: var(--ink); }
+  .letter-body p { margin-bottom: 1.25rem; }
+  .story-placeholder { background: #FAFAF7; border: 1px dashed var(--border); padding: 1.25rem; font-style: italic; color: var(--ink-faint); font-size: 14px; text-align: center; margin: 1.25rem 0; transition: all 0.3s; }
+  .story-placeholder.filled { background: var(--cream); border-style: solid; border-color: var(--border-strong); color: var(--ink); font-style: normal; text-align: left; white-space: pre-wrap; }
+  .letter-closing { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 0.5px solid var(--border); font-family: 'EB Garamond', serif; font-size: 15px; color: var(--ink-mid); }
+  .sig-block { margin-top: 2.5rem; }
+  .sig-line { width: 160px; height: 0.5px; background: var(--ink); margin: 1.5rem 0 0.5rem; }
+  .sig-name { font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .sig-sub { font-size: 12px; color: var(--ink-faint); font-style: italic; margin-top: 2px; }
+  .form-card { background: #FFFFFF; border: 0.5px solid var(--border); border-top: 3px solid var(--gold); padding: 2.5rem 3rem; margin-bottom: 2.5rem; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+  .form-field { display: flex; flex-direction: column; gap: 6px; }
+  .form-field.full { grid-column: 1 / -1; }
+  label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
+  label span.req { color: var(--red-formal); margin-left: 3px; }
+  input[type="text"], input[type="email"], input[type="tel"], textarea { font-family: 'EB Garamond', serif; font-size: 15px; color: var(--ink); background: var(--cream); border: 0.5px solid var(--border); border-radius: 0; padding: 10px 14px; width: 100%; transition: border-color 0.2s, background 0.2s; outline: none; resize: none; }
+  input:focus, textarea:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(139,105,20,0.08); }
+  textarea { min-height: 180px; line-height: 1.7; }
+  .field-hint { font-size: 11px; color: var(--ink-faint); font-style: italic; margin-top: 4px; }
+  .error-msg { color: var(--red-formal); font-size: 11px; margin-top: 4px; display: none; }
+  .field-error input, .field-error textarea { border-color: var(--red-formal); }
+  .field-error .error-msg { display: block; }
+  .action-row { display: flex; align-items: center; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 0.5px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+  .action-note { font-size: 12px; color: var(--ink-faint); font-style: italic; max-width: 340px; }
+  .btn-group { display: flex; gap: 10px; }
+  .btn { font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 11px 22px; border: none; cursor: pointer; transition: all 0.2s; }
+  .btn-secondary { background: transparent; border: 0.5px solid var(--border-strong); color: var(--ink-mid); }
+  .btn-secondary:hover { background: var(--cream-dark); }
+  .btn-send { background: var(--gold); color: #fff; display: flex; align-items: center; gap: 8px; }
+  .btn-send:hover { background: #7a5c10; }
+  .btn-send:active { transform: scale(0.98); }
+  .send-icon { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(10,10,8,0.75); z-index: 100; align-items: center; justify-content: center; }
+  .modal-overlay.active { display: flex; }
+  .modal-box { background: #fff; border-top: 4px solid var(--gold); padding: 2.5rem 2.5rem 2rem; max-width: 460px; width: 90%; text-align: center; }
+  .modal-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--ink); }
+  .modal-body { font-size: 13px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 1.5rem; }
+  .modal-email { font-family: 'EB Garamond', serif; font-size: 15px; color: var(--gold); font-weight: 500; margin-top: 8px; }
+  .modal-close { background: var(--ink); color: var(--cream); border: none; padding: 10px 28px; font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+  @media (max-width: 600px) {
+    .page-header { padding: 2rem 1.5rem; } .anchor-badge { display: none; }
+    .letter-card, .form-card { padding: 2rem 1.25rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .letter-meta { flex-direction: column; gap: 1rem; }
+    .main-container { padding: 1.5rem 1rem 3rem; }
+    .header-title { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="header-eyebrow">Borgaraleg þátttaka — Samgöngumál</div>
+  <div class="header-title">Ákall vegna samgöngumála<br>í Vestmannaeyjum</div>
+  <div class="header-sub">Formlegt kvörtunarbréf til innviðaráðherra</div>
+  <div class="anchor-badge">
+    <div class="anchor-symbol">⚓</div>
+    <div class="anchor-text">Ísland</div>
+  </div>
+</div>
+
+<div class="main-container">
+
+  <div class="notice-bar">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#4a8a4a" stroke-width="1.5"><circle cx="8" cy="8" r="7"/><path d="M8 5v4M8 11v.5"/></svg>
+    Fyllið út eyðublaðið neðst á síðunni. Bréfið uppfærist í rauntíma og er sent á <strong style="color:#8aaa8a;">irn@irn.is</strong> þegar þú ýtir á senda.
+  </div>
+
+  <div class="section-label">Forskoðun — formlegt kvörtunarbréf</div>
+
+  <div class="letter-card">
+    <div class="letter-meta">
+      <div class="sender-block">
+        <span class="sender-name" id="p-name">Nafn sendanda</span>
+        <span id="p-address">Heimilisfang</span><br>
+        <span id="p-kt" style="color:var(--ink-faint);font-size:13px;"></span>
+        <span id="p-phone" style="color:var(--ink-faint);font-size:13px;"></span>
+        <span id="p-email" style="color:var(--ink-soft);font-size:13px;">netfang@dæmi.is</span>
+      </div>
+      <div class="date-block">Vestmannaeyjar, <span id="letter-date"></span></div>
+    </div>
+
+    <div class="letter-recipient">
+      <div class="recip-label">Móttakandi</div>
+      <div class="recip-name">Hæstv. Eyjólfur Árnason, innviðaráðherra</div>
+      <div class="recip-org">Innviðaráðuneytið · Skúlagata 4 · 101 Reykjavík</div>
+    </div>
+
+    <div class="letter-subject">
+      <span class="subj-label">Efni</span>
+      <span class="subj-text">Ákall vegna samgöngumála í Vestmannaeyjum – Við þurfum dýpkunarskipið strax!</span>
+    </div>
+
+    <div class="letter-body">
+      <p>Háttvirtur innviðaráðherra,</p>
+      <p>Ég rita þér þetta bréf sem íbúi í Vestmannaeyjum til að lýsa yfir þungum áhyggjum af stöðu samgöngumála milli Eyja og fastalandsins. Eins og þér er eflaust kunnugt eru áreiðanlegar samgöngur ekki spurning um þægindi fyrir okkur, heldur algjör undirstaða þess að fjölskyldur, samfélag og atvinnulíf geti þrifist hér á eynni.</p>
+      <p>Við Eyjamenn fögnum því vissulega að nýlega hafi verið samið um öflugra dýpkunarskip til að sinna Landeyjahöfn. Það er hins vegar algjörlega óásættanlegt að gert sé ráð fyrir að það komi ekki til starfa fyrr en í haust. Við þurfum þetta öfluga skip strax. Sumarið liggur undir fyrir bæði íbúa og fyrirtæki í Vestmannaeyjum. Ferðaþjónustan, allt annað atvinnulíf og daglegt líf okkar þolir einfaldlega ekki fleiri mánuði af óvissu, hafnarlokunum og skertum samgöngum yfir okkar mikilvægasta árstíma. Ef beðið verður fram á haust er hætt við gífurlegu tjóni fyrir samfélagið. Höfnin verður að vera dýpkuð almennilega og haldast opin og örugg í allt sumar.</p>
+      <p>Samgöngur eru stærsta hagsmunamál Vestmannaeyinga. Því vil ég jafnframt leggja mikla áherslu á að rekstur Herjólfs verði áfram í höndum heimamanna í gegnum Herjólf ohf., enda þekkja þeir best til staðhátta og þarfa nærsamfélagsins. Þá er brýnt að stórefla áætlunarflug til og frá Eyjum. Áreiðanlegt flug er lífsnauðsynlegt – ekki síst til að tryggja öruggt aðgengi okkar að sérhæfðri heilbrigðisþjónustu á meginlandinu.</p>
+      <p>Til að varpa ljósi á hvernig óvissan bitnar á okkur íbúunum dagsdaglega, langar mig að deila minni eigin reynslu:</p>
+      <div class="story-placeholder" id="story-preview">
+        <em>— Persónuleg reynslusaga verður sett hér inn þegar þú fyllir út eyðublaðið hér að neðan —</em>
+      </div>
+      <p>Að lokum kalla ég eftir því að stjórnvöld grípi tafarlaust inn í og tryggi að nýja dýpkunarskipið hefji störf strax fyrir sumarið. Til lengri tíma litið krefjumst við skýrari framtíðarsýnar, hvort sem hún felur í sér varanlegar lagfæringar á Landeyjahöfn eða að rannsóknir á jarðgöngum verði kláraðar. Þolinmæði okkar gagnvart sífelldum bráðabirgðalausnum og seinagangi er á þrotum.</p>
+      <p>Ég treysti á að þú takir þetta erindi til alvarlegrar skoðunar og bregðist hratt við til að bjarga sumrinu í Vestmannaeyjum.</p>
+    </div>
+
+    <div class="letter-closing">
+      <p>Virðingarfyllst,</p>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-name" id="p-name-sig">Nafn sendanda</div>
+        <div class="sig-sub" id="p-details-sig">Heimilisfang · netfang</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Persónulegar upplýsingar og reynslusaga</div>
+
+  <div class="form-card">
+    <div class="form-grid">
+      <div class="form-field" id="f-name">
+        <label for="i-name">Fullt nafn <span class="req">*</span></label>
+        <input type="text" id="i-name" placeholder="Jón Jónsson" autocomplete="name">
+        <span class="error-msg">Vinsamlegast sláðu inn nafn þitt.</span>
+      </div>
+      <div class="form-field" id="f-email">
+        <label for="i-email">Netfang <span class="req">*</span></label>
+        <input type="email" id="i-email" placeholder="jon@vestmannaeyjar.is" autocomplete="email">
+        <span class="error-msg">Vinsamlegast sláðu inn gilt netfang.</span>
+      </div>
+      <div class="form-field full" id="f-address">
+        <label for="i-address">Heimilisfang <span class="req">*</span></label>
+        <input type="text" id="i-address" placeholder="Heiðarvegur 12, 900 Vestmannaeyjar" autocomplete="street-address">
+        <span class="error-msg">Vinsamlegast sláðu inn heimilisfang.</span>
+      </div>
+      <div class="form-field" id="f-kt">
+        <label for="i-kt">Kennitala <span style="color:var(--ink-faint);font-weight:300;text-transform:none;letter-spacing:0;">(valkvætt)</span></label>
+        <input type="text" id="i-kt" placeholder="000000-0000">
+        <span class="field-hint">Eykur formlegt gildi bréfsins.</span>
+      </div>
+      <div class="form-field" id="f-phone">
+        <label for="i-phone">Símanúmer <span style="color:var(--ink-faint);font-weight:300;text-transform:none;letter-spacing:0;">(valkvætt)</span></label>
+        <input type="tel" id="i-phone" placeholder="555-1234" autocomplete="tel">
+      </div>
+      <div class="form-field full" id="f-story">
+        <label for="i-story">Reynslusaga þín <span class="req">*</span></label>
+        <textarea id="i-story" placeholder="Lýstu hér hvernig núverandi ástand hefur haft áhrif á þig, fjölskylduna eða reksturinn. Er fyrirtækið þitt að tapa tekjum vegna sumarsins? Hefurðu misst af mikilvægum læknistíma eða viðburðum á fastalandinu?"></textarea>
+        <span class="field-hint">Þessi texti fer beint inn í bréfið. Vertu nákvæm/nákvæmur og persónuleg/persónulegur — það gefur bréfinu þyngd.</span>
+        <span class="error-msg">Vinsamlegast skrifaðu reynslusögu þína.</span>
+      </div>
+    </div>
+    <div class="action-row">
+      <div class="action-note">Bréfið verður sent á <strong>irn@irn.is</strong> í gegnum tölvupóstforritið þitt.</div>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="clearForm()">Hreinsa</button>
+        <button class="btn btn-send" onclick="sendLetter()">
+          <svg class="send-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Senda bréf
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-icon">✉</div>
+    <div class="modal-title">Bréf tilbúið til sendingar</div>
+    <div class="modal-body">
+      Tölvupóstforritið þitt ætti nú að opnast með bréfið tilbúið, með viðtakandann og efnislínuna útfyllt sjálfkrafa.
+      <div class="modal-email">irn@irn.is</div>
+      <div style="margin-top:10px;font-size:11px;">Ef forritið opnast ekki, afritaðu bréfið úr forskoðuninni og sendu handvirkt.</div>
+    </div>
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('active')">Loka</button>
+  </div>
+</div>
+
+<script>
+  const months = ['janúar','febrúar','mars','apríl','maí','júní','júlí','ágúst','september','október','nóvember','desember'];
+  const d = new Date();
+  document.getElementById('letter-date').textContent = d.getDate() + '. ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  function g(id) { return document.getElementById(id); }
+  function updatePreview() {
+    const name = g('i-name').value.trim(), email = g('i-email').value.trim(),
+          address = g('i-address').value.trim(), kt = g('i-kt').value.trim(),
+          phone = g('i-phone').value.trim(), story = g('i-story').value.trim();
+    g('p-name').textContent = name || 'Nafn sendanda';
+    g('p-name-sig').textContent = name || 'Nafn sendanda';
+    g('p-address').textContent = address || 'Heimilisfang';
+    g('p-email').textContent = email || 'netfang@dæmi.is';
+    g('p-kt').textContent = kt ? 'kt. ' + kt + ' · ' : '';
+    g('p-phone').textContent = phone ? phone + ' · ' : '';
+    g('p-details-sig').textContent = [address || 'Heimilisfang', email || 'netfang'].join(' · ');
+    const sp = g('story-preview');
+    if (story) { sp.className = 'story-placeholder filled'; sp.textContent = story; }
+    else { sp.className = 'story-placeholder'; sp.innerHTML = '<em>— Persónuleg reynslusaga verður sett hér inn þegar þú fyllir út eyðublaðið hér að neðan —</em>'; }
+  }
+  ['i-name','i-email','i-address','i-kt','i-phone','i-story'].forEach(id => g(id).addEventListener('input', updatePreview));
+  function validate() {
+    let ok = true;
+    [['f-name','i-name',v=>v.length>0],['f-email','i-email',v=>v.includes('@')&&v.includes('.')],['f-address','i-address',v=>v.length>3],['f-story','i-story',v=>v.length>10]].forEach(([fid,iid,test])=>{
+      const el=g(fid); if(!test(g(iid).value.trim())){el.classList.add('field-error');ok=false;}else{el.classList.remove('field-error');}
+    }); return ok;
+  }
+  function sendLetter() {
+    if (!validate()) { g('f-name').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    const name=g('i-name').value.trim(), email=g('i-email').value.trim(), address=g('i-address').value.trim(),
+          kt=g('i-kt').value.trim(), phone=g('i-phone').value.trim(), story=g('i-story').value.trim();
+    const dateStr = d.getDate()+'. '+months[d.getMonth()]+' '+d.getFullYear();
+    const contactLine = [name, kt?'kt. '+kt:'', address, phone, email].filter(Boolean).join('\n');
+    const bodyText = contactLine+'\n\nVestmannaeyjar, '+dateStr+'\n\nHæstv. Eyjólfur Árnason, innviðaráðherra\nInnviðaráðuneytið, Skúlagata 4, 101 Reykjavík\n\nEfni: Ákall vegna samgöngumála í Vestmannaeyjum – Við þurfum dýpkunarskipið strax!\n\nHáttvirtur innviðaráðherra,\n\nÉg rita þér þetta bréf sem íbúi í Vestmannaeyjum til að lýsa yfir þungum áhyggjum af stöðu samgöngumála milli Eyja og fastalandsins. Eins og þér er eflaust kunnugt eru áreiðanlegar samgöngur ekki spurning um þægindi fyrir okkur, heldur algjör undirstaða þess að fjölskyldur, samfélag og atvinnulíf geti þrifist hér á eynni.\n\nVið Eyjamenn fögnum því vissulega að nýlega hafi verið samið um öflugra dýpkunarskip til að sinna Landeyjahöfn. Það er hins vegar algjörlega óásættanlegt að gert sé ráð fyrir að það komi ekki til starfa fyrr en í haust. Við þurfum þetta öfluga skip strax. Sumarið liggur undir fyrir bæði íbúa og fyrirtæki í Vestmannaeyjum. Ferðaþjónustan, allt annað atvinnulíf og daglegt líf okkar þolir einfaldlega ekki fleiri mánuði af óvissu, hafnarlokunum og skertum samgöngum yfir okkar mikilvægasta árstíma. Ef beðið verður fram á haust er hætt við gífurlegu tjóni fyrir samfélagið. Höfnin verður að vera dýpkuð almennilega og haldast opin og örugg í allt sumar.\n\nSamgöngur eru stærsta hagsmunamál Vestmannaeyinga. Því vil ég jafnframt leggja mikla áherslu á að rekstur Herjólfs verði áfram í höndum heimamanna í gegnum Herjólf ohf., enda þekkja þeir best til staðhátta og þarfa nærsamfélagsins. Þá er brýnt að stórefla áætlunarflug til og frá Eyjum. Áreiðanlegt flug er lífsnauðsynlegt – ekki síst til að tryggja öruggt aðgengi okkar að sérhæfðri heilbrigðisþjónustu á meginlandinu.\n\nTil að varpa ljósi á hvernig óvissan bitnar á okkur íbúunum dagsdaglega, langar mig að deila minni eigin reynslu:\n\n'+story+'\n\nAð lokum kalla ég eftir því að stjórnvöld grípi tafarlaust inn í og tryggi að nýja dýpkunarskipið hefji störf strax fyrir sumarið. Til lengri tíma litið krefjumst við skýrari framtíðarsýnar, hvort sem hún felur í sér varanlegar lagfæringar á Landeyjahöfn eða að rannsóknir á jarðgöngum verði kláraðar. Þolinmæði okkar gagnvart sífelldum bráðabirgðalausnum og seinagangi er á þrotum.\n\nÉg treysti á að þú takir þetta erindi til alvarlegrar skoðunar og bregðist hratt við til að bjarga sumrinu í Vestmannaeyjum.\n\nVirðingarfyllst,\n\n'+name;
+    window.location.href = 'mailto:irn@irn.is?subject='+encodeURIComponent('Ákall vegna samgöngumála í Vestmannaeyjum – Við þurfum dýpkunarskipið strax! – '+name)+'&body='+encodeURIComponent(bodyText);
+    g('modal').classList.add('active');
+  }
+  function clearForm() {
+    ['i-name','i-email','i-address','i-kt','i-phone','i-story'].forEach(id=>g(id).value='');
+    ['f-name','f-email','f-address','f-story'].forEach(id=>g(id).classList.remove('field-error'));
+    updatePreview();
+  }
+</script>
+</body>
+</html>
